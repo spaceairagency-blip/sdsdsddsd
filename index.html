@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Promoter Pro</title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.2);
+            --blur: blur(10px);
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+        .container {
+            background: var(--glass);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            width: 450px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        h2 { color: white; text-align: center; margin-bottom: 25px; }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            box-sizing: border-box;
+        }
+        input::placeholder, textarea::placeholder { color: #eee; }
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #4facfe;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background: #00f2fe; transform: translateY(-2px); }
+        #status { color: #00ff88; text-align: center; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Email Promoter</h2>
+    <input type="email" id="targetEmail" placeholder="Recipient Email" required>
+    <input type="text" id="subject" placeholder="Promotion Subject" required>
+    <textarea id="message" rows="6" placeholder="Write HTML or Plain Text Message..."></textarea>
+    <button onclick="sendEmail()">Send Promotion</button>
+    <div id="status"></div>
+</div>
+
+<script>
+    // Paste your Apps Script Deployment URL below
+    let URL = "https://script.google.com/macros/s/AKfycbzde9-szzRhK-0k54V82pEOzwcu2wPaeaC_v7bR5WPU1L0f0tgn3bfqcns7O03L-18j/exec";
+
+    async function sendEmail() {
+        const status = document.getElementById('status');
+        const email = document.getElementById('targetEmail').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+
+        if(!email || !subject || !message) {
+            status.innerText = "Please fill all fields!";
+            return;
+        }
+
+        status.innerText = "Sending...";
+
+        try {
+            const response = await fetch(URL, {
+                method: 'POST',
+                mode: 'no-cors', // Apps script requires no-cors for simple requests
+                cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, subject, message })
+            });
+            
+            status.innerText = "Email Sent Successfully!";
+            document.getElementById('targetEmail').value = "";
+            document.getElementById('subject').value = "";
+            document.getElementById('message').value = "";
+        } catch (error) {
+            status.innerText = "Error occurred!";
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>
